@@ -6,3 +6,7 @@ buildpacks-01:
 
 nginx-as-a-webserver:
   labctl content push -fw tutorial nginx-as-a-webserver-f0115e90
+
+http-requests-using-socat:
+  labctl content push -fw tutorial http-requests-using-socat-37621c40 \
+    --dir http-requests-using-socat

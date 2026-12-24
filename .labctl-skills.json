@@ -1,0 +1,183 @@
+{
+  "version": "0.1.123",
+  "agents": [
+    "claude",
+    "copilot",
+    "opencode",
+    "zed"
+  ],
+  "bundles": [
+    "playgrounds",
+    "authoring"
+  ],
+  "files": {
+    ".agents/rules/labctl-challenge-authoring.md": {
+      "bundle": "authoring",
+      "sha256": "4e66549399b9da25cb623c25b9a3f91fcd53aabc9dc33c084dcde9a0188c5ad0"
+    },
+    ".agents/rules/labctl-challenge-format-docs.md": {
+      "bundle": "authoring",
+      "sha256": "1a0882f55726254de05e42c90f55792da8c823c72fae55cd6fce5f91104c6c11"
+    },
+    ".agents/rules/labctl-general-style-guides.md": {
+      "bundle": "authoring",
+      "sha256": "cbe62a3db08211576ba881d23b47dc98e8740871f1e3a685b83723f0747e83ad"
+    },
+    ".agents/rules/labctl-iximiuz-labs.md": {
+      "bundle": "authoring",
+      "sha256": "ae4c090d3a6f231c05629cf4a3d561ae51d91c0e2fb4393b0a1525a1d1b19f1c"
+    },
+    ".agents/rules/labctl-roadmap-format-docs.md": {
+      "bundle": "authoring",
+      "sha256": "6198ec61de59f8a126f89d9d501a5111d2ffa2ce832d32f1607e459986557b4c"
+    },
+    ".agents/rules/labctl-shell-gym-authoring.md": {
+      "bundle": "authoring",
+      "sha256": "0e1902e41307f69de22f44df20eb744ee272fe813242c36d77104089b081aa01"
+    },
+    ".agents/rules/labctl-shell-gym-format-docs.md": {
+      "bundle": "authoring",
+      "sha256": "c45c9afe9f2cb2639d04df72866b3c1bbe5ddd4c40fbf17c6cc4537c552be035"
+    },
+    ".agents/rules/labctl-skill-path-format-docs.md": {
+      "bundle": "authoring",
+      "sha256": "aba049457b817f0d84116e9eb6dc57c3d9342a252f195ec27c16e4f4c5e16f69"
+    },
+    ".agents/rules/labctl-tutorial-format-docs.md": {
+      "bundle": "authoring",
+      "sha256": "9114173920bd98824e2bf6255c977ba5cc36dd9cb56d49f64ac3a0ddf601d464"
+    },
+    ".agents/skills/labs-content/SKILL.md": {
+      "bundle": "authoring",
+      "sha256": "a3083d152a0f18427f494299ddbc992fee8779e4ae159e3bb503c1ccefa9ecb0"
+    },
+    ".agents/skills/labs-debug-challenge/SKILL.md": {
+      "bundle": "authoring",
+      "sha256": "c6c452d2632b4542f95890e77e9853c089a4692bb24c99d6d596fd3f95130443"
+    },
+    ".agents/skills/labs-edit-shell-gym/SKILL.md": {
+      "bundle": "authoring",
+      "sha256": "8a2da216073cf23a29440eb9ee8349c5c7acc74d07208e31c3c42f1932e4604f"
+    },
+    ".agents/skills/labs-playground-tasks/SKILL.md": {
+      "bundle": "playgrounds",
+      "sha256": "dc2945ce17a6b07d7c5e697628353ea74c8d33ef085c27d667f92a7298f2f663"
+    },
+    ".agents/skills/labs-playgrounds/SKILL.md": {
+      "bundle": "playgrounds",
+      "sha256": "b70d7c8b18d9cd6d5b4bef593afee9513363d9957d010512a943910a60c05501"
+    },
+    ".agents/skills/labs-review-challenge/SKILL.md": {
+      "bundle": "authoring",
+      "sha256": "71811ca3ae77076c8fbbb8d768c281d301acc5ccc78dd42237bc3d95547c194a"
+    },
+    ".agents/skills/labs-review-shell-gym/SKILL.md": {
+      "bundle": "authoring",
+      "sha256": "d26aecfe0d76ffd3e902b606ff678dc318c6cafdb24a94a4affd220a16253993"
+    },
+    ".claude/rules/labctl/challenge-authoring.md": {
+      "bundle": "authoring",
+      "sha256": "890ac372f94f553c7c6c43295e4538648033ce74c4edc5d41a62a676782a1838"
+    },
+    ".claude/rules/labctl/challenge-format-docs.md": {
+      "bundle": "authoring",
+      "sha256": "52731822bc1764d24a71acbc63113be54f9de01aabf8239d55d20bb11a3654da"
+    },
+    ".claude/rules/labctl/general-style-guides.md": {
+      "bundle": "authoring",
+      "sha256": "16521c426f5ff39407708329ac8bf299d3224e011ce652a03bc32a3f19d6b599"
+    },
+    ".claude/rules/labctl/iximiuz-labs.md": {
+      "bundle": "authoring",
+      "sha256": "f5fe86f712322feb834716e8839608323761607309559d86f61cb24bd7e07604"
+    },
+    ".claude/rules/labctl/roadmap-format-docs.md": {
+      "bundle": "authoring",
+      "sha256": "c0fe9fd9bad84743d591eb822fe3f27d2a560beec06b7c607279877a71164bc6"
+    },
+    ".claude/rules/labctl/shell-gym-authoring.md": {
+      "bundle": "authoring",
+      "sha256": "e9324e9903f71ec21bbf865b3553328d9d7db18d6ed87af8fd50b0633c5722ec"
+    },
+    ".claude/rules/labctl/shell-gym-format-docs.md": {
+      "bundle": "authoring",
+      "sha256": "618a4942c46ebdb0f886d9200689a46c7690f762d93ab31e71023f10c1789dff"
+    },
+    ".claude/rules/labctl/skill-path-format-docs.md": {
+      "bundle": "authoring",
+      "sha256": "57d6b1b22472553c2f17f13dead9f3fd070bff899efe6996c3ad9f3342e1d548"
+    },
+    ".claude/rules/labctl/tutorial-format-docs.md": {
+      "bundle": "authoring",
+      "sha256": "72d2043392cac80df5610d3eb59ccb7104a3b8b424126ca27f94f2a0d1c83449"
+    },
+    ".claude/skills/labs-content/SKILL.md": {
+      "bundle": "authoring",
+      "sha256": "a3083d152a0f18427f494299ddbc992fee8779e4ae159e3bb503c1ccefa9ecb0"
+    },
+    ".claude/skills/labs-debug-challenge/SKILL.md": {
+      "bundle": "authoring",
+      "sha256": "c6c452d2632b4542f95890e77e9853c089a4692bb24c99d6d596fd3f95130443"
+    },
+    ".claude/skills/labs-edit-shell-gym/SKILL.md": {
+      "bundle": "authoring",
+      "sha256": "8a2da216073cf23a29440eb9ee8349c5c7acc74d07208e31c3c42f1932e4604f"
+    },
+    ".claude/skills/labs-playground-tasks/SKILL.md": {
+      "bundle": "playgrounds",
+      "sha256": "dc2945ce17a6b07d7c5e697628353ea74c8d33ef085c27d667f92a7298f2f663"
+    },
+    ".claude/skills/labs-playgrounds/SKILL.md": {
+      "bundle": "playgrounds",
+      "sha256": "b70d7c8b18d9cd6d5b4bef593afee9513363d9957d010512a943910a60c05501"
+    },
+    ".claude/skills/labs-review-challenge/SKILL.md": {
+      "bundle": "authoring",
+      "sha256": "71811ca3ae77076c8fbbb8d768c281d301acc5ccc78dd42237bc3d95547c194a"
+    },
+    ".claude/skills/labs-review-shell-gym/SKILL.md": {
+      "bundle": "authoring",
+      "sha256": "d26aecfe0d76ffd3e902b606ff678dc318c6cafdb24a94a4affd220a16253993"
+    },
+    ".github/instructions/labctl/challenge-authoring.instructions.md": {
+      "bundle": "authoring",
+      "sha256": "e63f37d3aaba02768b65fbfadc8325a8a2fe064e009248a8ddcb01fa34f8e429"
+    },
+    ".github/instructions/labctl/challenge-format-docs.instructions.md": {
+      "bundle": "authoring",
+      "sha256": "0482903253af7da354d8a721ebe9ff400bc9ff4a3b7d1a43c32fd2e6bb960ea1"
+    },
+    ".github/instructions/labctl/general-style-guides.instructions.md": {
+      "bundle": "authoring",
+      "sha256": "d8a5a578bd3bdbb7e5b3f9556747a6074e4890a694ff27cd30d30b5a33fc0098"
+    },
+    ".github/instructions/labctl/iximiuz-labs.instructions.md": {
+      "bundle": "authoring",
+      "sha256": "a619a932c191bfd49e9ffcd2a3cbcc40f3070716b6454b6331f3d3fcadffa2a5"
+    },
+    ".github/instructions/labctl/roadmap-format-docs.instructions.md": {
+      "bundle": "authoring",
+      "sha256": "c05fec6decd5992d51660effd6e93e1bd63b20904aa964407af39d26e3203785"
+    },
+    ".github/instructions/labctl/shell-gym-authoring.instructions.md": {
+      "bundle": "authoring",
+      "sha256": "9df651aa0c6194f9baca1cd6a290372a0f8a5f9f7a9216372095b478494e7c74"
+    },
+    ".github/instructions/labctl/shell-gym-format-docs.instructions.md": {
+      "bundle": "authoring",
+      "sha256": "9261689cd920af865bac93970dea626715b355e5bdae43219f254c7e5f669b41"
+    },
+    ".github/instructions/labctl/skill-path-format-docs.instructions.md": {
+      "bundle": "authoring",
+      "sha256": "baa55add4ea204c8183634506d44e13d9c94c8872e4b28d1eb67e4dae238b015"
+    },
+    ".github/instructions/labctl/tutorial-format-docs.instructions.md": {
+      "bundle": "authoring",
+      "sha256": "23cf5c4fdb28d78884331d091fab9bee687b05018fd248d2c2962340820a1ff6"
+    },
+    "AGENTS.md#authoring": {
+      "bundle": "authoring",
+      "sha256": "b74225f3758c47a578123fc9f4a51d765a9dc2e92d4f257f32779ac4f86ed06d"
+    }
+  }
+}
