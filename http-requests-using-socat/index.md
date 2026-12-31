@@ -2,10 +2,10 @@
 kind: tutorial
 
 title: |-
-  Writing Raw HTTP Requests
+  Raw HTTP Requests (HTTP 1.1)
 
 description: |-
-  This tutorial shows what a raw HTTP request looks like and how to craft different variants of it without using any programming languages or SDKs
+  This tutorial shows what a raw HTTP request looks like and how to craft different variants of it in a text file without using any programming languages.
 
 categories:
 - networking
@@ -18,7 +18,7 @@ tagz:
 
 
 createdAt: 2026-12-24
-updatedAt: 2026-12-24
+updatedAt: 2026-12-31
 
 # cover: __static__/cover.png
 
@@ -35,7 +35,7 @@ tasks:
         -e PORT=9000 \
         -p 9000:9000 \
         --name pyapp \
-        ghcr.io/gat786/socat-introduction/python-app:latest
+        ghcr.io/gat786/socat-introduction/python-app:sha-c24d2ca
 
   create_body_file:
     init: true
@@ -131,10 +131,6 @@ tasks:
 
 _This tutorial shows what a raw HTTP request looks like and how to craft different variants of it without using any programming languages or SDKs_
 
-Docs and Reference:
-- [Socat Manual](https://man7.org/linux/man-pages/man1/socat.1.html)
-- [HTTP Message Exchange Example](https://www.rfc-editor.org/rfc/rfc9110.html#name-example-message-exchange)
-
 ## Introduction
 
 HTTP (HyperText Transfer Protocol) is a protocol built on top of TCP (Transmission Control Protocol). In simple terms, a Linux process binds to a TCP port and listens for incoming bytes. Whenever a message arrives, the process checks that it is a valid HTTP request, and if it can parse it, it sends back an HTTP response.
@@ -148,18 +144,18 @@ Let's begin with what a raw HTTP request and response look like:
 :src: ./__static__/http-message-anatomy.svg
 :alt: HTTP message structure
 ---
-HTTP Request and Response structure
+HTTP request and response structure (source: MDN)
 ::
 
 Both Requests and Responses follow a very simple structure.
 
-For Requests: the top most line of a request contains the request-method, path to which the request is made and then the HTTP version. The following lines after that are all the request headers that client provides. Then if the request contains any body that is contained below it after a blank line.
+The first line of a request holds the method, the path, and the HTTP version. The request headers follow, one per line. The body, if there is one, comes after a blank line.
 
-For Responses: the top most line contains HTTP version following it are the status code of the response along with a verbal string mentioning the status. Following that line are the response headers which the server returns below which if there is a response body then it follows the headers after a blank line in between them.
+The first line of a response holds the HTTP version, the status code, and a short text that describes the status (such as `OK`). The response headers follow, one per line. The body, if there is one, comes after a blank line.
 
 ## Viewing Requests
 
-Let's start by opening a TCP socket with [socat](https://man7.org/linux/man-pages/man1/socat.1.html) and using [cURL](https://curl.se/) to raise a request to it. Using Socat we can capture the incoming request that cURL generates when we use it.
+Let's start by opening a TCP socket with [socat](https://man7.org/linux/man-pages/man1/socat.1.html) and using [curl](https://curl.se/) to send a request to it. Using socat, we can capture the incoming request that curl generates.
 
 ```
 socat TCP-LISTEN:8181,reuseaddr,fork CREATE:request.txt
@@ -174,12 +170,12 @@ socat TCP-LISTEN:8181,reuseaddr,fork CREATE:request.txt
 Waiting for socat to listen on TCP port 8181...
 
 #completed
-Socat is listening on port 8181 and is ready to capture requests.
+The socat process is listening on port 8181 and is ready to capture requests.
 ::
 
-Running this command will start a process in the foreground and by-default it does not print anything. It would look like the terminal is hung, but that's how it works. You can add the `-d` flag (up to four times, e.g. `-d -d`) to see more detailed log output. Enabling log output will print further information but that is not required for this tutorial to be completed.
+Running this command will start a process in the foreground and by default it does not print anything (up until a request is received, at which point it prints a warning and an error message). It would look like the terminal is hung, but that's how it works. You can add the `-d` flag (up to four times, e.g. `-d -d`) to see more detailed log output. Enabling log output will print further information but that is not required for this tutorial to be completed.
 
-This command opens up a TCP port - `8181` and writes the incoming bytes on that port a file called `request.txt`. It is by no means an HTTP server, but because it is a TCP port, it will accept HTTP traffic and we can use it to capture raw requests.
+This command opens up a TCP port - `8181` and writes the incoming bytes on that port to a file called `request.txt`. It is by no means an HTTP server, but because it is a TCP port, it will accept HTTP traffic and we can use it to capture raw requests. The socat process accepts any TCP connection and saves whatever bytes arrive, and an HTTP request is just those bytes. Every new request overwrites `request.txt`, so the file always holds only the latest request.
 
 Now on a new terminal tab make a request to that endpoint using curl, and read the request.txt file that socat writes containing raw http request.
 
@@ -188,6 +184,15 @@ curl localhost:8181/
 ```
 
 The curl command prints `curl: (52) Empty reply from server`. This is expected: socat saves the request to the file, but it never sends a response back.
+
+At the same moment, the terminal running socat prints these two messages:
+
+```
+W address is opened in read-write mode but only supports write-only
+E read(5, ...): Bad file descriptor
+```
+
+The socat process copies data in both directions by default, so it also tries to read from `request.txt`. The file is open for writing only, so the read fails and socat closes the connection. That is why curl gets an empty reply right away. Both messages are expected and do not affect the captured request.
 
 ::simple-task
 ---
@@ -201,7 +206,7 @@ Waiting for a GET request from curl to appear in the request.txt file...
 The request.txt file holds the raw GET request that curl sent.
 ::
 
-By investigating the request.txt file and checking its contents we will see that
+By investigating the request.txt file and checking its contents we will see:
 
 ```http [cat /home/laborant/request.txt]
 GET / HTTP/1.1
@@ -211,11 +216,11 @@ Accept: */*
 
 ```
 
-It was a simple GET request made at the root document with HTTP/1.1 as the version. It also contains some default headers that cURL uses with every request.
+It was a simple GET request made at the root document with HTTP/1.1 as the version. It also contains some default headers that curl uses with every request.
 
 ## Viewing different examples of requests
 
-Let's make a few other requests to check how the request changes when we change the cURL commands.
+Let's make a few other requests to check how the request changes when we change the curl commands.
 
 ```bash
 curl -X POST localhost:8181
@@ -229,12 +234,12 @@ curl -X POST localhost:8181 --data-binary @body.txt
 
 Do a `cat request.txt` again.
 
-Look at the `Content-Type` headers as well as the `Content-Length` headers. They mention what type of data is being passed as well as what is the length of it. It contains the body sent after a blank line.
+Look at the `Content-Type` headers as well as the `Content-Length` headers. They mention what type of data is being passed as well as what is the length of it. The body follows the headers after a blank line. Even though `body.txt` holds plain text, curl sends `Content-Type: application/x-www-form-urlencoded` by default when you use `--data-binary`.
 
 ```bash
 curl -X POST localhost:8181 --json @body.json
 ```
-Look at the `Content-Type` header, which now says the request has a JSON body.
+Look at the `Content-Type` header, which now says `application/json`. It tells the server that the request has a JSON body.
 
 ## Viewing Responses
 
@@ -261,7 +266,7 @@ Hello curl/8.5.0 (172.17.0.1:48276)!
 You made a GET request to /
 ```
 
-The structure that you see should be well understandable for you now. It is a HTTP Response object. Containing the first line of version and status. Following lines containing response headers along with a blank line and body.
+The structure that you see should be well understandable for you now. It is an HTTP response. The first line holds the version and the status. The lines after it hold the response headers, and the body follows after a blank line.
 
 ## Writing requests manually
 
@@ -310,7 +315,7 @@ There's a `/paths` endpoint on the application running at port `9000`. Edit the 
 kind: info
 ---
 
-Only the first line of request will change to `POST` along with path being `/paths` or any path below it. Make sure that you only have one blank line below your headers.
+Only the first line of request will change to `POST` along with path being `/paths` or any path below it. Make sure that you only have one blank line below your headers. Our server determines that the request is received from socat when there is no `User-Agent` header present. You can technically craft a request using curl which is able to get past this check, but do not do that. 😉
 ::
 
 ::details-box
@@ -344,7 +349,7 @@ The same endpoint can accept text content as body as well. This last step requir
 kind: info
 ---
 
-Set `Content-Type: text/plain` and `Content-Length: 5`, with `POST /paths` in the first line. The word `ping` is 4 bytes, and the fifth byte is the newline at the end of the file.
+Set `Content-Type: text/plain` and `Content-Length: 5`, with `POST /paths` in the first line. The word `ping` is 4 bytes, and the fifth byte is the newline at the end of the file. If your file has no newline after `ping`, use `Content-Length: 4`.
 ::
 
 ::simple-task
@@ -356,7 +361,7 @@ Set `Content-Type: text/plain` and `Content-Length: 5`, with `POST /paths` in th
 Waiting for a POST request with the ping message as body...
 
 #completed
-A successful POST request to `/paths` endpoint was made with the body content being `ping`
+A successful POST request to `/paths` endpoint was made with the body content being `ping`.
 ::
 
 ::details-box
@@ -372,6 +377,8 @@ Content-Length: 5
 
 ping
 ```
+
+The `Content-Length` is 5 because the body is `ping` followed by the newline at the end of the file. Linux and macOS end lines with `\n` (Line Feed), which is 1 byte. Windows ends lines with `\r\n` (Carriage Return and Line Feed), which is 2 bytes. HTTP/1.1 expects `\r\n` after the request line and each header. This server also accepts a bare `\n`, but stricter servers may reject such a request.
 ::
 
 ## Summary
@@ -379,3 +386,9 @@ ping
 An HTTP request is plain text sent over a TCP connection. You captured what curl sends with socat, read a raw response from a real server, and wrote requests by hand that the server accepted. The method, path, headers, and body that HTTP libraries hide from you are just lines of text in a fixed order.
 
 This tutorial only covered plain HTTP/1.1. HTTPS wraps the same text in a TLS connection, and HTTP/2 replaces the text with a binary format. Both are good topics to explore next.
+
+## References
+
+- [Socat Manual](https://man7.org/linux/man-pages/man1/socat.1.html)
+- [HTTP Message Exchange Example](https://www.rfc-editor.org/rfc/rfc9110.html#name-example-message-exchange)
+- [HTTP Messages on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Messages#anatomy_of_an_http_message)
