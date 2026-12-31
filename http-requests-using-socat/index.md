@@ -2,10 +2,10 @@
 kind: tutorial
 
 title: |-
-  Raw HTTP Requests (HTTP 1.1)
+  Raw HTTP Requests & Responses (HTTP 1.1)
 
 description: |-
-  This tutorial shows what a raw HTTP request looks like and how to craft different variants of it in a text file without using any programming languages.
+  This tutorial shows what a raw HTTP request looks like and how to craft different variants of it in a text file without using any programming languages or SDKs.
 
 categories:
 - networking
